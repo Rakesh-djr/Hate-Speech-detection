@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Comment Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📺 YouTube Comment Extractor</h1>
+            <p>Extract and view comments from any YouTube video</p>
+        </header>
+
+        <div class="input-section">
+            <form id="commentForm">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="videoUrl" 
+                        placeholder="Paste YouTube video URL here (e.g., https://www.youtube.com/watch?v=VIDEO_ID)" 
+                        required
+                    >
+                    <button type="submit" id="submitBtn">Get Comments</button>
+                </div>
+                <p class="hint">Supported formats: youtube.com/watch?v=ID, youtu.be/ID, youtube.com/embed/ID</p>
+            </form>
+        </div>
+
+        <div id="loadingIndicator" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading comments...</p>
+        </div>
+       
+
+        <div id="errorMessage" class="error-message hidden"></div>
+        <div id="dashboardSection" class="dashboard hidden">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <button id="dashboardBtn" class="dashboard-btn">Update Chart</button>
+            </div>
+            <div class="dashboard-content">
+                <div id="pieChart" class="pie-chart"></div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="legend-swatch a"></span>
+                        <span class="legend-label">A</span>
+                        <span id="valueA" class="legend-value"></span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-swatch b"></span>
+                        <span class="legend-label">B</span>
+                        <span id="valueB" class="legend-value"></span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-swatch c"></span>
+                        <span class="legend-label">C</span>
+                        <span id="valueC" class="legend-value"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="commentsSection" class="comments-section hidden">
+            <div class="comments-header">
+                <h2>Comments</h2>
+                <span id="commentCount" class="comment-count"></span>
+            </div>
+            <div id="commentsList" class="comments-list"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
